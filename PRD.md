@@ -4,7 +4,7 @@ Help an individual understand spending on a phone without giving a service acces
 
 ## Preview acceptance
 
-A tester can install a debug APK from GitHub, launch offline, identify the demo label and read three fictional June 2026 expenses totaling USD 89.75. Reopening resets to the same fixture. No input, persistence, access prompts or real transaction capture. English, USD and the working name Pocket are provisional.
+A tester can install a debug APK from GitHub, launch offline, identify the demo label and read three fictional June 2026 expenses totaling USD 89.75. Reopening resets to the same fixture. Allow synthetic CSV preview only. No persistence or real transaction capture. English, USD and the working name Pocket are provisional.
 
 ## Later outcomes
 

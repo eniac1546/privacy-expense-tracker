@@ -2,6 +2,12 @@
 
 An offline Flutter demo using three fictional purchases. No account, permissions setup or developer software needed. Do not use for real finances.
 
+## Try a statement
+
+Select Upload statements → Try sample statement → Import 5. Expect five categories and $88.04. Choose CSV reads a synthetic UTF-8 comma-separated USD file locally (512 KB and 1,000 purchases maximum). Include Description and either Amount or Debit. For signed Amount exports select the checkbox when purchases are negative. Debit takes precedence. Use purchase-only rows. Date columns are ignored. The app skips common credit and payment types but cannot infer every transfer. Review the merchant keyword matches and total before importing. Other means no rule matched.
+
+Each import replaces the visible list. Reloading clears it. No PDF, encrypted storage or duplicate reconciliation yet. Never use real financial data in this development preview.
+
 ## Install on your Android phone
 
 1. Sign in to GitHub in your phone browser and open [Android demo runs](https://github.com/eniac1546/privacy-expense-tracker/actions/workflows/android.yml). Request Desktop site if the layout hides controls.
