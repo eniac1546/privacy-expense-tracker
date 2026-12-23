@@ -14,5 +14,12 @@ jobs:
           flutter-version: '3.35.7'
           channel: stable
       - run: flutter pub get
+      - run: |
+          dart format lib test
+          for f in lib/features/dashboard/dashboard.dart lib/features/dashboard/visuals.dart lib/features/dashboard/spending.dart lib/features/dashboard/statement.dart lib/main.dart test/dashboard_test.dart; do
+            echo "SOURCE $f"
+            cat "$f"
+            echo "ENDSOURCE"
+          done
       - run: flutter build web --debug --no-pub
       - run: flutter test --platform chrome --no-pub

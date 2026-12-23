@@ -1,9 +1,9 @@
-typedef Expense = ({String merchant, String category, int cents});
+typedef Expense = ({DateTime? date,String merchant, String category, int cents});
 
-const sample = [
-  (merchant: 'Juniper Market', category: 'Groceries', cents: 6240),
-  (merchant: 'City Rail', category: 'Transport', cents: 1800),
-  (merchant: 'Willow Cafe', category: 'Dining', cents: 935),
+final sample = [
+  (date:DateTime.utc(2026,6,20),merchant: 'Juniper Market', category: 'Groceries', cents: 6240),
+  (date:DateTime.utc(2026,6,19),merchant: 'City Rail', category: 'Transport', cents: 1800),
+  (date:DateTime.utc(2026,6,8),merchant: 'Willow Cafe', category: 'Dining', cents: 935),
 ];
 
 int total(Iterable<Expense> items) =>

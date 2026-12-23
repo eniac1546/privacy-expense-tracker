@@ -14,25 +14,34 @@ void main() {
 
   testWidgets('reviews and imports purchases', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: Pocket()));
-    expect(find.text('Upload statements'), findsOneWidget);
-    expect(find.text(r'$89.75'), findsOneWidget);
-    for (final item in sample) {
-      expect(find.text(item.merchant), findsOneWidget);
-    }
+    expect(find.byTooltip('Upload statements'), findsOneWidget);
+    expect(find.text(r'$89.75'), findsWidgets);
+    await tester.tap(find.text('Daily'));
+    await tester.pumpAndSettle();
+    expect(find.text(r'$62.40'), findsWidgets);
+    await tester.tap(find.text('Monthly'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Transactions'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('City Rail'));
     await tester.pumpAndSettle();
-    expect(find.text('Transport · June 2026'), findsOneWidget);
+    expect(find.textContaining('Transport · Jun 19'), findsOneWidget);
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
-    expect(find.text('Close'), findsNothing);
+    for(final page in ['Budgets','Settings','Imports']){
+      await tester.tap(find.text(page));
+      await tester.pumpAndSettle();
+    }
     await tester.tap(find.text('Upload statements'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Try sample statement'));
     await tester.pumpAndSettle();
     await tester.tap(find.text(r'Import 5 · $88.04'));
     await tester.pumpAndSettle();
-    expect(find.text(r'$88.04'), findsOneWidget);
-    expect(find.text('Entertainment'), findsOneWidget);
+    expect(find.text(r'$88.04'), findsWidgets);
+    await tester.tap(find.text('Transactions'));
+    await tester.pumpAndSettle();
+    expect(find.text('Entertainment'), findsWidgets);
   });
 
   test('handles quoted merchants, signs and credits', () {

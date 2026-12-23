@@ -66,8 +66,7 @@ List<Expense> parseCsv(String input, {bool negative = false}) {
     final units = int.parse(value[2]!.replaceAll(',', ''));
     final cents = units * 100 + int.parse((value[3] ?? '').padRight(2, '0'));
     if (cents == 0) continue;
-    final category = categorize(merchant);
-    items.add((merchant: merchant, category: category, cents: cents));
+    items.add((date:null,merchant: merchant, category: categorize(merchant), cents: cents));
   }
   if (items.isEmpty) {
     throw const FormatException('No purchases. Check the amount sign.');
