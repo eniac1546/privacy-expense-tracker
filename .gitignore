@@ -1,0 +1,15 @@
+build/
+.dart_tool/
+.flutter-plugins*
+android/local.properties
+android/.gradle/
+*.jks
+*.keystore
+*.properties.local
+key.properties
+.env*
+*.db*
+*.sqlite*
+*.csv
+*.pdf
+*.apk
