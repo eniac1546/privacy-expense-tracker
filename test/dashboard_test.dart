@@ -18,5 +18,11 @@ void main() {
     for (final item in sample) {
       expect(find.text(item.merchant), findsOneWidget);
     }
+    await tester.tap(find.text('City Rail'));
+    await tester.pumpAndSettle();
+    expect(find.text('Transport · June 2026'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(find.text('Close'), findsNothing);
   });
 }

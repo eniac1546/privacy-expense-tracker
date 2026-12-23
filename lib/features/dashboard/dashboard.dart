@@ -56,6 +56,30 @@ class Dashboard extends ConsumerWidget {
             Text('Expenses', style: theme.titleLarge),
             for (final item in items)
               ListTile(
+                onTap: () => showModalBottomSheet<void>(
+                  context: context,
+                  showDragHandle: true,
+                  builder: (context) => SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(item.merchant, style: theme.titleLarge),
+                          Text('${item.category} · June 2026'),
+                          const SizedBox(height: 16),
+                          Text(usd(item.cents), style: theme.headlineMedium),
+                          const SizedBox(height: 24),
+                          FilledButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: const Text('Close'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
                 contentPadding: EdgeInsets.zero,
                 title: Text(item.merchant),
                 subtitle: Text(item.category),

@@ -1,0 +1,14 @@
+{
+  "name": "Pocket preview",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "forwardPorts": [
+    8080
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "Pocket preview",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "bash tool/start-preview.sh"
+}
