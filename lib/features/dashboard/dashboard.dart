@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'spending.dart';
+import 'statement_dialog.dart';
 
-final expensesProvider = Provider<List<Expense>>((ref) => sample);
+final expensesProvider = StateProvider<List<Expense>>((ref) => sample);
 
 class Dashboard extends ConsumerWidget {
   const Dashboard({super.key});
@@ -11,16 +12,29 @@ class Dashboard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final items = ref.watch(expensesProvider);
+    final period = identical(items, sample) ? 'June 2026' : 'Statement';
     final theme = Theme.of(context).textTheme;
     return Scaffold(
       backgroundColor: const Color(0xfff6f7f2),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         title: const Text('Pocket'),
-        actions: const [
+        actions: [
           Padding(
-            padding: EdgeInsets.only(right: 20),
-            child: Chip(label: Text('Demo data')),
+            padding: const EdgeInsets.only(right: 20),
+            child: FilledButton.icon(
+              icon: const Icon(Icons.upload_file),
+              label: const Text('Upload statements'),
+              onPressed: () async {
+                final result = await showDialog<List<Expense>>(
+                  context: context,
+                  builder: (_) => const StatementDialog(),
+                );
+                if (result != null && context.mounted) {
+                  ref.read(expensesProvider.notifier).state = result;
+                }
+              },
+            ),
           ),
         ],
       ),
@@ -37,9 +51,9 @@ class Dashboard extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'June 2026 · Spent (USD)',
-                    style: TextStyle(color: Colors.white),
+                  Text(
+                    '$period · Spent (USD)',
+                    style: const TextStyle(color: Colors.white),
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -67,7 +81,7 @@ class Dashboard extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(item.merchant, style: theme.titleLarge),
-                          Text('${item.category} · June 2026'),
+                          Text('${item.category} · $period'),
                           const SizedBox(height: 16),
                           Text(usd(item.cents), style: theme.headlineMedium),
                           const SizedBox(height: 24),
