@@ -28,7 +28,7 @@ void main() {
     expect(find.textContaining('Transport · Jun 19'), findsOneWidget);
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
-    for(final page in ['Budgets','Settings','Imports']){
+    for (final page in ['Budgets', 'Settings', 'Imports']) {
       await tester.tap(find.text(page));
       await tester.pumpAndSettle();
     }
